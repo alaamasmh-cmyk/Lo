@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نورالدين عبدالله أبوحويج | التمريض والإنسانية</title>
+    
+    <!-- الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #22c55e;
+            --secondary-color: #16a34a;
+            --dark-color: #064e3b;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-color: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #020617;
+            color: var(--text-color);
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* خلفية جزيئات متحركة */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #020617 0%, #064e3b 100%);
+        }
+
+        /* الهيرو - الواجهة الرئيسية */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* كارد 3D المطور */
+        .glass-card {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* اللوجو التفاعلي - نبض القلب */
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 30px var(--primary-color);
+            transform: translateZ(50px); /* تأثير العمق */
+            animation: pulse 2s infinite;
+        }
+
+        .logo-container svg {
+            width: 60px;
+            fill: white;
+        }
+
+        @keyframes pulse {
+            0% { transform: translateZ(50px) scale(1); }
+            50% { transform: translateZ(80px) scale(1.1); box-shadow: 0 0 50px var(--primary-color); }
+            100% { transform: translateZ(50px) scale(1); }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(to left, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(40px);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #d1fae5;
+            margin-bottom: 30px;
+            display: block;
+            transform: translateZ(30px);
+        }
+
+        .main-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e5e7eb;
+            margin-bottom: 40px;
+            transform: translateZ(20px);
+        }
+
+        /* الأزرار التفاعلية */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            transform: translateZ(50px);
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-color);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.4);
+        }
+
+        /* قسم البطاقات - خدمات/قيم */
+        .section-container {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: var(--primary-color);
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* الفوتر */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* الموبايل */
+        @media (max-width: 768px) {
+            .glass-card { padding: 40px 20px; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية جزيئات -->
+    <div id="particles-js"></div>
+
+    <div class="hero">
+        <div class="glass-card" id="mainCard">
+            <!-- اللوجو SVG نبض القلب -->
+            <div class="logo-container">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z" />
+                </svg>
+            </div>
+
+            <h1>نورالدين عبدالله أبوحويج</h1>
+            <span class="subtitle">طالب تمريض | جامعة الزيتونة الأردنية</span>
+
+            <p class="main-text">
+                أبلغ من العمر 22 عاماً، ممرض المستقبل الذي يطمح لترك بصمة إنسانية فريدة. 
+                أؤمن أن التمريض ليس مجرد وظيفة، بل هو "فن العطاء" و "لغة الرحمة". 
+                أسعى لدمج العلم الطبي بالروح التطوعية لنشر الأمل في حياة المرضى.
+            </p>
+
+            <div class="btn-group">
+                <a href="#nursing" class="btn btn-primary">رؤيتي المهنية</a>
+                <a href="#values" class="btn btn-outline">القيم الإنسانية</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم القيم -->
+    <div class="section-container" id="nursing">
+        <h2 style="text-align: center; margin-bottom: 50px; font-size: 2.5rem;">رسالتي في التمريض</h2>
+        <div class="grid-cards">
+            <div class="feature-card">
+                <h3>الإنسانية أولاً</h3>
+                <p>تقديم الدعم النفسي والروحي للمريض قبل العلاج السريري، فالمريض إنسان يحتاج للأمان قبل الدواء.</p>
+            </div>
+            <div class="feature-card">
+                <h3>العطاء التطوعي</h3>
+                <p>المشاركة الفعالة في المبادرات الصحية والمجتمعية التي تهدف لنشر الوعي الصحي وخدمة المحتاجين.</p>
+            </div>
+            <div class="feature-card">
+                <h3>التطور المستمر</h3>
+                <p>السعي الدائم وراء أحدث الأبحاث العلمية في التمريض لتقديم أفضل رعاية ممكنة مبنية على الدليل العلمي.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © نورالدين عبدالله أبوحويج 2026</p>
+        <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 10px;">صنع بشغف | طالب ممرض، إنسان للأبد</p>
+    </footer>
+
+    <!-- مكتبة الجزيئات (Particles.js) -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        /* إعدادات الخلفية */
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80 },
+                "color": { "value": "#22c55e" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5 },
+                "size": { "value": 3 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#22c55e", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 2 }
+            },
+            "interactivity": {
+                "events": { "onhover": { "enable": true, "mode": "grab" } }
+            }
+        });
+
+        /* تأثير الـ 3D عند تحريك الماوس */
+        const card = document.getElementById('mainCard');
+        const container = document.querySelector('.hero');
+
+        container.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // إعادة الكارد لوضعه الطبيعي عند خروج الماوس
+        container.addEventListener('mouseenter', (e) => {
+            card.style.transition = 'none';
+        });
+
+        container.addEventListener('mouseleave', (e) => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+
+        /* أنيميشن الظهور عند السكرول */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        });
+
+        document.querySelectorAll('.feature-card').forEach(c => {
+            c.style.opacity = "0";
+            c.style.transform = "translateY(50px)";
+            c.style.transition = "all 0.6s ease-out";
+            observer.observe(c);
+        });
+    </script>
+</body>
+</html>
